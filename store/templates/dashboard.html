@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, <span id="username"></span>!</h1>
+        <div class="bill-actions">
+            <button id="addItemBtn" class="btn">Add Item</button>
+            <button id="viewBillBtn" class="btn">View Bill</button>
+            <button id="finalizeBillBtn" class="btn">Finalize Bill</button>
+            <a href="/logout" class="btn">Logout</a>
+        </div>
+        
+        <!-- Add Item Modal -->
+        <div id="addItemModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Add Item</h2>
+                <form id="addItemForm">
+                    <div class="form-group">
+                        <label for="item_name">Item Name:</label>
+                        <input type="text" id="item_name" name="item_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item_price">Item Price:</label>
+                        <input type="number" step="0.01" id="item_price" name="item_price" required>
+                    </div>
+                    <button type="submit" class="btn">Add Item</button>
+                </form>
+                <div id="addItemMessage"></div>
+            </div>
+        </div>
+        
+        <!-- Bill Display -->
+        <div id="billDisplay" class="bill-display">
+            <h2>Your Bill</h2>
+            <div id="billItems"></div>
+            <div id="billTotal"></div>
+        </div>
+    </div>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
